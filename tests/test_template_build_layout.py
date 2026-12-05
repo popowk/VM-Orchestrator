@@ -60,3 +60,13 @@ class BuildLayoutTests(TestCase):
         self.assertIn("template_build\\00-Export-GuestToolkit.cmd",installer)
         self.assertIn("if ($relative -match '^(?i:template_build)",installer)
         self.assertIn("if ($relative -notin",installer)
+
+    def test_retired_template_helpers_are_not_shipped(self):
+        exporter=(ROOT/'scripts'/'host'/'Export-GuestToolkit.ps1').read_text(encoding='utf-8')
+        installer=(ROOT/'Install-All.ps1').read_text(encoding='utf-8-sig')
+        for name in ('Clear-KnownDshIdentity.ps1','Inspect-Win10Template.ps1','Prepare-OOBE-Base.ps1'):
+            self.assertFalse((ROOT/'scripts'/'guest'/name).exists(), name)
+            self.assertNotIn(name, exporter)
+            self.assertIn('scripts\\guest\\'+name, installer)
+        for name in ('Install-OOBE-Bootstrap.ps1','Prepare-TemplateGuest.ps1','Seal-Win10Template.ps1','Get-OOBE-Status.ps1','Set-Guest-AutoLogon.ps1','Run-GuestAgent-Upgrade.ps1'):
+            self.assertTrue((ROOT/'scripts'/'guest'/name).is_file(), name)

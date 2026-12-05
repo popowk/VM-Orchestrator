@@ -149,6 +149,10 @@ if ($backup) {
     # Never remove unknown user files: only exact versioned release notes and the
     # named historical CHANGES file are eligible for archival into this backup.
     $obsolete += 'CHANGES-1.4.3.txt'
+    # Retired pre-V2 template helpers: archive exact installed paths only.
+    $obsolete += @('scripts\guest\Clear-KnownDshIdentity.ps1',
+        'scripts\guest\Inspect-Win10Template.ps1',
+        'scripts\guest\Prepare-OOBE-Base.ps1')
     # Archive only known obsolete documentation files. Keep unknown user files.
     $obsolete += @(
         'integrations\app-report\README.md','integrations\sibhosting\README.md',
