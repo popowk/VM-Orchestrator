@@ -156,7 +156,7 @@ def provisioning_status(secret_dir: Path, vm_id: str, vmx: Path) -> dict:
         'media_attached': 'vmo-init.iso' in raw.lower(),
         'oobe_verified': False,
         'bootstrap_required': True,
-        'note': '仅挂载 ISO 不足以保证自动 OOBE；模板须使用 V1.0 specialize 引导并实机通过 Guest Agent 验证。',
+        'note': '仅挂载 ISO 不足以保证自动 OOBE；模板须使用 V1.2 Administrator 引导并实机通过 Guest Agent 验证。',
     }
 
 

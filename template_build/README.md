@@ -1,4 +1,4 @@
-# VM Orchestrator Windows 10 黄金模板制作（v1.4.64）
+# VM Orchestrator Windows 10 黄金模板制作
 
 ## 宿主机制作目录
 
@@ -20,7 +20,7 @@ template_build 旧版本是否存在）。已有同名版本导出目录绝不�
     template_build\
       00-Export-GuestToolkit.cmd
       Export-GuestToolkit.ps1
-      _GuestToolkit-v1.4.64\
+      _GuestToolkit-v[VERSION]\
         Agent\
         Core\
         01-Prepare-And-Verify.cmd
@@ -29,7 +29,7 @@ template_build 旧版本是否存在）。已有同名版本导出目录绝不�
         README-FIRST.txt
 
 Agent 是通用 Guest Agent V2 代码，Core 是 OOBE、状态检查和 Sysprep 工具。
-**整包复制** _GuestToolkit-v1.4.64 到尚未封装的 Windows 10 BUILD 虚拟机，
+**整包复制** _GuestToolkit-v[VERSION] 到尚未封装的 Windows 10 BUILD 虚拟机，
 可以将文件夹改名为 C:\dsh\VMO-Win10-Template-Kit。
 不要将之前已经有客户身份的 C:\dsh 目录或用户会话误复制到黄金模板。
 
